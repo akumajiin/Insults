@@ -1,19 +1,32 @@
 // insult.js
 // Fetches a random one-sentence insult from an online API and displays it
 
-document.getElementById('insultBtn').addEventListener('click', async () => {
-    const display = document.getElementById('insultDisplay');
-    display.textContent = 'Loading...';
-    try {
-        // Try to fetch from Evil Insult Generator API
-        const response = await fetch('https://evilinsult.com/generate_insult.php?lang=en&type=json');
-        if (!response.ok) throw new Error('API error');
-        const data = await response.json();
-        let insult = data.insult;
-        // Ensure it's only one sentence
-        insult = insult.split(/[.!?]/)[0] + '.';
-        display.textContent = insult;
-    } catch (e) {
-        display.textContent = 'Could not fetch an insult. Try again!';
+
+// Load the large insult list from insults.js
+// Ensure the script tag for insults.js is loaded before insult.js in index.html
+
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
     }
+    return array;
+}
+
+let insultQueue = [];
+
+function getNextInsult() {
+    if (!window.insults || window.insults.length === 0) {
+        return "No insults available.";
+    }
+    if (insultQueue.length === 0) {
+        // Refill and shuffle the queue
+        insultQueue = shuffle([...window.insults]);
+    }
+    return insultQueue.pop();
+}
+
+document.getElementById('insultBtn').addEventListener('click', () => {
+    const display = document.getElementById('insultDisplay');
+    display.textContent = getNextInsult();
 });
