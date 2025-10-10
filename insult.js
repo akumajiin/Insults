@@ -30,3 +30,9 @@ document.getElementById('insultBtn').addEventListener('click', () => {
     const display = document.getElementById('insultDisplay');
     display.textContent = getNextInsult();
 });
+
+document.getElementById('doNotPressBtn').addEventListener('click', () => {
+    const display = document.getElementById('insultDisplay');
+    const insult = getNextInsult();
+    display.textContent = insult + " at noon";
+});

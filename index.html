@@ -5,11 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Random Internet Insult</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .do-not-press {
+            background-color: #0D4B0D !important;
+            color: #39FF14 !important;
+            border: 2px solid #39FF14 !important;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.6) !important;
+            font-weight: bold !important;
+            text-transform: uppercase !important;
+            letter-spacing: 2px !important;
+            position: relative !important;
+            overflow: hidden !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        .do-not-press:hover {
+            background-color: #0F5F0F !important;
+            box-shadow: 0 0 40px rgba(57, 255, 20, 0.9) !important;
+            transform: scale(1.05) !important;
+        }
+        
+        .do-not-press:before {
+            content: '☢️' !important;
+            position: absolute !important;
+            left: -30px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            transition: left 0.5s !important;
+        }
+        
+        .do-not-press:hover:before {
+            left: calc(100% + 10px) !important;
+        }
+    </style>
 </head>
 <body>
     <div class="container">
         <h1>Get a Random Internet Insult</h1>
         <button id="insultBtn">Give me an insult</button>
+        <button id="doNotPressBtn" class="do-not-press">⚠️ DO NOT PRESS ⚠️</button>
         <p id="insultDisplay"></p>
     </div>
     <script src="insults.js"></script>
