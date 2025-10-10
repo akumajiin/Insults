@@ -34,5 +34,8 @@ document.getElementById('insultBtn').addEventListener('click', () => {
 document.getElementById('doNotPressBtn').addEventListener('click', () => {
     const display = document.getElementById('insultDisplay');
     const insult = getNextInsult();
-    display.textContent = insult + " at noon";
+    
+    // Remove existing punctuation and add "at noon" with proper punctuation
+    const cleanInsult = insult.replace(/[.!?]+$/, '');
+    display.textContent = cleanInsult + " at noon.";
 });

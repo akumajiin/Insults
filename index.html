@@ -44,9 +44,201 @@
         .do-not-press:hover:before {
             left: calc(100% + 10px) !important;
         }
+        
+        /* Halloween decorations */
+        .cobweb {
+            position: fixed;
+            background-image: url('cobweb.png');
+            background-size: contain;
+            pointer-events: none;
+        }
+        
+        .cobweb-1 {
+            top: 10px;
+            left: 10px;
+            width: 100px;
+            height: 100px;
+        }
+        
+        .cobweb-2 {
+            top: 50px;
+            right: 10px;
+            width: 150px;
+            height: 150px;
+        }
+        
+        .cobweb-3 {
+            bottom: 10px;
+            left: 50px;
+            width: 120px;
+            height: 120px;
+        }
+        
+        .bat {
+            position: fixed;
+            background-image: url('bat.png');
+            background-size: contain;
+            pointer-events: none;
+        }
+        
+        .bat-1 {
+            top: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+        }
+        
+        .bat-2 {
+            top: 100px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+        }
+        
+        .bat-3 {
+            bottom: 20px;
+            left: 100px;
+            width: 70px;
+            height: 70px;
+        }
+        
+        .corner-web {
+            position: fixed;
+            background-image: url('corner-web.png');
+            background-size: contain;
+            pointer-events: none;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+        }
+        
+        .spooky-town {
+            position: fixed;
+            background-image: url('spooky-town.png');
+            background-size: cover;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .black-cat {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 100px;
+            height: 100px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        
+        .cat-body {
+            position: absolute;
+            background-color: black;
+            border-radius: 50%;
+            width: 60%;
+            height: 60%;
+            top: 40%;
+            left: 20%;
+        }
+        
+        .cat-head {
+            position: absolute;
+            background-color: black;
+            border-radius: 50%;
+            width: 40%;
+            height: 40%;
+            top: 0;
+            left: 30%;
+        }
+        
+        .cat-ears {
+            position: absolute;
+            background-color: black;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 20px solid black;
+            top: -20px;
+            left: 10%;
+        }
+        
+        .cat-ears:after {
+            content: '';
+            position: absolute;
+            background-color: black;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 20px solid black;
+            top: -20px;
+            left: 10%;
+            transform: translateX(20px);
+        }
+        
+        .cat-tail {
+            position: absolute;
+            background-color: black;
+            width: 10px;
+            height: 50px;
+            top: 50%;
+            left: -10px;
+            transform: rotate(30deg);
+        }
+        
+        .cat-eyes {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            width: 10px;
+            height: 10px;
+            top: 10px;
+            left: 35%;
+        }
+        
+        .cat-eyes:after {
+            content: '';
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            width: 10px;
+            height: 10px;
+            top: 10px;
+            left: 35%;
+            transform: translateX(10px);
+        }
+        
+        /* Shadow trees decoration */
+        .shadow-trees {
+            position: fixed;
+            background-image: url('shadow-trees.png');
+            background-size: cover;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.7;
+        }
     </style>
 </head>
 <body>
+    <!-- Halloween decorative elements -->
+    <div class="shadow-trees"></div>
+    <div class="spooky-town"></div>
+    <div class="town-windows"></div>
+    <div class="corner-web"></div>
+    <div class="black-cat">
+        <div class="cat-body"></div>
+        <div class="cat-head"></div>
+        <div class="cat-ears"></div>
+        <div class="cat-tail"></div>
+        <div class="cat-eyes"></div>
+    </div>
     <div class="container">
         <h1>Get a Random Internet Insult</h1>
         <button id="insultBtn">Give me an insult</button>
